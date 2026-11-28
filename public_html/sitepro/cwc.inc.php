@@ -150,6 +150,14 @@ function cwc_page_start($page) {
 <body class="<?php echo cwc_e($bodyClass); ?>">
 <a class="skip-link" href="#main">Skip to main content</a>
 
+<aside class="tee-banner" aria-label="Donation appeal">
+	<a class="tee-banner__link" href="https://givebutter.com/click-with-confidence">
+		<svg class="tee-banner__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 2 6.5l2 4.2 2.500-1.200V21h11V9.500l2.500 1.200 2-4.200L15.500 3c-.5 1.700-1.900 2.700-3.500 2.700S9 4.700 8.500 3z"/></svg>
+		<span class="tee-banner__text"><strong>Donate:</strong> Help us get t-shirts!</span>
+		<span class="tee-banner__cta">Donate now <?php echo cwc_icon('arrow'); ?></span>
+	</a>
+</aside>
+
 <div class="topbar">
 	<div class="container topbar__inner">
 		<a class="topbar__notice" href="presentations">
