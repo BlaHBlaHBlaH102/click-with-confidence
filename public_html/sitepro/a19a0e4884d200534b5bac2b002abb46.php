@@ -94,4 +94,6 @@ cwc_page_start(array(
 	</div>
 </article>
 
+<?php cwc_donate_panel('Help stop this from happening again', 'Your donation helps us teach the next person to recognize the email before they click it.'); ?>
+
 <?php cwc_page_end(array('active' => 'founders'));

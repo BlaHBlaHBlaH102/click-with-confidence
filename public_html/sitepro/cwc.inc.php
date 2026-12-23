@@ -23,6 +23,9 @@ if (!isset($GLOBALS['cwcBaseUrl'])) {
 	exit;
 }
 
+/** Where donations are taken. Every other Donate link on the site leads to /donate, which links here. */
+define('CWC_GIVE_URL', 'https://givebutter.com/click-with-confidence');
+
 /** Main menu: labels and addresses exactly as on the original site. */
 function cwc_menu() {
 	return array(
@@ -35,6 +38,7 @@ function cwc_menu() {
 		array('key' => 'video-content', 'href' => 'video-content',  'label' => 'Video Content'),
 		array('key' => 'extension',     'href' => 'Extension',      'label' => 'Chrome Extension'),
 		array('key' => 'flyers',        'href' => 'Flyer-Brochure', 'label' => 'Flyers & Media Kit'),
+		array('key' => 'donate',        'href' => 'donate',         'label' => 'Donate'),
 	);
 }
 
@@ -84,9 +88,18 @@ function cwc_menu_links($active, $class) {
 	$out = '';
 	foreach (cwc_menu() as $item) {
 		$current = ($item['key'] === $active) ? ' aria-current="page"' : '';
-		$out .= '<li><a class="' . $class . '" href="' . $item['href'] . '"' . $current . '>' . cwc_e($item['label']) . '</a></li>';
+		$itemClass = $class . ($item['key'] === 'donate' ? ' ' . $class . '--donate' : '');
+		$out .= '<li><a class="' . $itemClass . '" href="' . $item['href'] . '"' . $current . '>' . cwc_e($item['label']) . '</a></li>';
 	}
 	return $out;
+}
+
+/** Donation appeal near the end of a page: a short heading and sentence, and a button to /donate. */
+function cwc_donate_panel($heading, $text) {
+	echo '<section class="section donate"><div class="container"><div class="donate-panel reveal">'
+		. '<div class="donate-panel__copy"><h2 class="h2">' . $heading . '</h2><p>' . $text . '</p></div>'
+		. '<div class="donate-panel__action"><a class="btn btn--light btn--lg" href="donate">' . cwc_icon('card') . '<span>Donate now</span></a></div>'
+		. '</div></div></section>' . "\n";
 }
 
 /**
@@ -176,7 +189,7 @@ function cwc_page_start($page) {
 <a class="skip-link" href="<?php echo cwc_e($route); ?>#main">Skip to main content</a>
 
 <aside class="tee-banner" aria-label="Donation appeal">
-	<a class="tee-banner__link" href="https://givebutter.com/click-with-confidence">
+	<a class="tee-banner__link" href="<?php echo $active === 'donate' ? cwc_e(CWC_GIVE_URL) : 'donate'; ?>">
 		<span class="tee-banner__text"><strong>Donate:</strong> Help us get t-shirts!</span>
 		<span class="tee-banner__cta">Donate now <?php echo cwc_icon('arrow'); ?></span>
 	</a>
@@ -219,6 +232,9 @@ function cwc_page_start($page) {
 			</button>
 			<?php echo cwc_text_size_control(); ?>
 			<?php echo cwc_theme_toggle('theme-toggle--header'); ?>
+<?php if ($active !== 'donate'): ?>
+			<a class="btn btn--primary btn--sm header-donate" href="donate"><span>Donate</span></a>
+<?php endif; ?>
 			<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
 				<span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
 			</button>
@@ -241,7 +257,7 @@ function cwc_page_end($page = array()) {
 		<div class="site-footer__brand">
 			<img class="site-footer__shield logo-light" src="gallery/logo-shield.svg" alt="" width="72" height="72" loading="lazy" />
 			<img class="site-footer__shield logo-dark" src="gallery/logo-shield-dark.svg" alt="" width="72" height="72" loading="lazy" />
-			<a class="btn btn--light" href="https://givebutter.com/click-with-confidence"><span>Donate Now!</span></a>
+			<a class="btn btn--light" href="<?php echo $active === 'donate' ? cwc_e(CWC_GIVE_URL) : 'donate'; ?>"><span>Donate now</span></a>
 		</div>
 
 		<nav class="site-footer__nav" aria-label="Footer menu">

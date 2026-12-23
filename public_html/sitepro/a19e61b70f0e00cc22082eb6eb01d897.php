@@ -211,19 +211,7 @@ cwc_page_start(array(
 	</div>
 </section>
 
-<section class="section donate">
-	<div class="container">
-		<div class="donate-panel reveal">
-			<div class="donate-panel__copy">
-				<h2 class="h2">Donate</h2>
-				<p>Donate to support our mission to help seniors identify, avoid, and report scams. Your donation will help create brochures, printed materials, maintain our website and software, and cover our administrative costs. Your donation will be processed through GiveButter.</p>
-			</div>
-			<div class="donate-panel__action">
-				<a class="btn btn--light btn--lg" href="https://givebutter.com/click-with-confidence"><?php echo cwc_icon('card'); ?><span>Donate Now!</span></a>
-			</div>
-		</div>
-	</div>
-</section>
+<?php cwc_donate_panel('Help us reach seniors before scammers do', 'One scam email bankrupted our founder&rsquo;s grandfather. Your donation pays for the brochures, printed guides and software that help seniors spot the next one.'); ?>
 
 <script defer src="<?php echo cwc_asset('js/scam-stopper-data.js'); ?>"></script>
 <script defer src="<?php echo cwc_asset('js/scam-stopper.js'); ?>"></script>
