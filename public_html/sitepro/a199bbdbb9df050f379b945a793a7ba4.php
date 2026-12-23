@@ -2,8 +2,8 @@
 // Video Content — route: /video-content
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - Video Content',
-	'description' => 'Click With Confidence - Video Content',
+	'title'       => 'Videos | Click With Confidence',
+	'description' => 'Short videos from Click With Confidence with practical tips for spotting and avoiding scams.',
 	'route'       => 'video-content',
 	'active'      => 'video-content',
 	'bodyClass'   => 'page-video',
@@ -20,7 +20,7 @@ cwc_page_start(array(
 <?php
 /* Videos live in gallery/videos/ (clipN.mp4 + clipN.jpg poster). Edit titles here. */
 $videos = array(
-	array('file' => 'clip1', 'title' => 'Video 1'),
+	array('file' => 'clip1', 'title' => 'Video 1: How to spot the grandparent scam'),
 	array('file' => 'clip2', 'title' => 'Video 2: Three tips to avoid scams'),
 	array('file' => 'clip3', 'title' => 'Video 3'),
 );
@@ -32,17 +32,17 @@ $total = count($videos);
 			<button type="button" class="vcar__nav vcar__nav--prev" data-vcar-prev aria-label="Previous video" hidden>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
 			</button>
-			<ul class="vcar__track" data-vcar-track>
+			<div class="vcar__track" data-vcar-track tabindex="0" role="group" aria-label="Videos, use the left and right arrow keys to move">
 <?php foreach ($videos as $i => $v) { ?>
-				<li class="vcar__slide" role="group" aria-roledescription="slide" aria-label="<?php echo ($i + 1) . ' of ' . $total; ?>">
+				<div class="vcar__slide" role="group" aria-roledescription="slide" aria-label="<?php echo ($i + 1) . ' of ' . $total; ?>">
 					<video class="vcar__video" controls playsinline preload="none" poster="<?php echo cwc_asset('gallery/videos/' . $v['file'] . '.jpg'); ?>" aria-label="<?php echo htmlspecialchars($v['title']); ?>">
 						<source src="<?php echo cwc_asset('gallery/videos/' . $v['file'] . '.mp4'); ?>" type="video/mp4">
 						Your browser can't play this video.
 					</video>
 					<p class="vcar__caption"><?php echo htmlspecialchars($v['title']); ?></p>
-				</li>
+				</div>
 <?php } ?>
-			</ul>
+			</div>
 			<button type="button" class="vcar__nav vcar__nav--next" data-vcar-next aria-label="Next video" hidden>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
 			</button>

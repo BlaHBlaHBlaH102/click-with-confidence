@@ -2,8 +2,8 @@
 // Leadership — route: /leadership
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - Leadership',
-	'description' => 'Click With Confidence - Leadership',
+	'title'       => 'Leadership | Click With Confidence',
+	'description' => 'Meet the students who lead Click With Confidence.',
 	'route'       => 'leadership',
 	'active'      => 'leadership',
 	'bodyClass'   => 'page-leadership',
@@ -11,22 +11,22 @@ cwc_page_start(array(
 
 // Team members. Leave 'src' empty to show the CWC logo placeholder until a photo is available.
 $cwcTeam = array(
-	array('src' => 'gallery/viraj-shah.jpg',                                                    'w' => 1000, 'h' => 1500, 'name' => 'Viraj Shah',                       'role' => 'President'),
-	array('src' => 'gallery_gen/c1934be90874e0f3f318cd1d99c981e4_fit.jpg?ts=1789585351',       'w' => 1005, 'h' => 1618, 'name' => 'Sakhi Thacker',                    'role' => 'Business Connections Officer'),
+	array('src' => 'gallery/web/team-viraj-shah.webp',                                                    'w' => 640, 'h' => 960, 'name' => 'Viraj Shah',                       'role' => 'President'),
+	array('src' => 'gallery/web/team-sakhi-thacker.webp',       'w' => 640, 'h' => 1030, 'name' => 'Sakhi Thacker',                    'role' => 'Business Connections Officer'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Jaswanth Sai Sreenivas Pothineni', 'role' => 'Video Content Officer 1'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Aaroh Deshpande',                  'role' => 'Video Content Officer 2'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Luanne Wang',                      'role' => 'Outreach Officer 1'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Kai Edgerton',                     'role' => 'Outreach Officer 2'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Deeya Kharva',                     'role' => 'Outreach Officer 3'),
-	array('src' => 'gallery_gen/040921d6c88bbb060781915781c266a3_fit.jpg?ts=1789585351',       'w' => 1280, 'h' => 1280, 'name' => 'Minyul Jung',                      'role' => 'Scribe'),
+	array('src' => 'gallery/web/team-minyul-jung.webp',       'w' => 800, 'h' => 800, 'name' => 'Minyul Jung',                      'role' => 'Scribe'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Liam Bowers',                      'role' => 'Head Media Coordinator 1 & Presentation Developer 1'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Atharv Sharma',                    'role' => 'Media Coordinator 2'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Ejaz Mohammed',                    'role' => 'Social Media Officer 1'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Aaron Sibi',                       'role' => 'Social Media Officer 2'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Advaith Raman',                    'role' => 'Graphics Coordinator'),
-	array('src' => 'gallery_gen/60e1d885d9c2eedb958340a78f11e8d3_fit.jpg?ts=1789585351',       'w' => 1280, 'h' => 1280, 'name' => 'Luke Walsh',                       'role' => 'Social Media'),
-	array('src' => 'gallery_gen/3b9b2db1691fc5bcb49624f739706b0a_fit.jpg?ts=1789585351',       'w' => 690,  'h' => 876,  'name' => 'Jacob Michael',                    'role' => 'Outreach'),
-	array('src' => 'gallery_gen/0d55592fa52b3b34a7ccf483a5980288_fit.jpg?ts=1789585351',       'w' => 1198, 'h' => 1597, 'name' => 'Aarna Vaidya',                     'role' => 'Outreach'),
+	array('src' => 'gallery/web/team-luke-walsh.webp',       'w' => 800, 'h' => 800, 'name' => 'Luke Walsh',                       'role' => 'Social Media'),
+	array('src' => 'gallery/web/team-jacob-michael.webp',       'w' => 640, 'h' => 813,  'name' => 'Jacob Michael',                    'role' => 'Outreach'),
+	array('src' => 'gallery/web/team-aarna-vaidya.webp',       'w' => 640, 'h' => 853, 'name' => 'Aarna Vaidya',                     'role' => 'Outreach'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Niket Dharia',                     'role' => 'Merchandise Officer'),
 	array('src' => '',                                                                          'w' => 0,    'h' => 0,    'name' => 'Adarsh Senthukumaran',            'role' => 'Web Officer'),
 );
@@ -51,7 +51,8 @@ $cwcTeam = array(
 					</div>
 					<?php else: ?>
 					<div class="team-card__photo team-card__photo--placeholder">
-						<img src="gallery/logo-shield.svg" alt="" width="500" height="500" loading="lazy" />
+						<img class="logo-light" src="gallery/logo-shield.svg" alt="" width="500" height="500" loading="lazy" />
+						<img class="logo-dark" src="gallery/logo-shield-dark.svg" alt="" width="500" height="500" loading="lazy" />
 					</div>
 					<?php endif; ?>
 					<figcaption class="team-card__caption">

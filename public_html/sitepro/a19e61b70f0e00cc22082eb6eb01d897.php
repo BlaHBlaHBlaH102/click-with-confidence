@@ -2,8 +2,8 @@
 // Home — route: /
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence',
-	'description' => 'Helping senior citizens identify, avoid, and report scams.',
+	'title'       => 'Click With Confidence | Students helping seniors stop scams',
+	'description' => 'Student volunteers in the Triangle Area help senior citizens recognize, avoid, and report scams. Play the daily Scam Stopper game or invite us to your community.',
 	'route'       => '',
 	'active'      => 'home',
 	'bodyClass'   => 'page-home',
@@ -29,10 +29,14 @@ cwc_page_start(array(
 		<h1 class="hero__title reveal">OUR MISSION</h1>
 		<figure class="hero__media reveal" data-delay="1">
 			<div class="hero__frame" data-parallax="-0.06" data-parallax-max="14">
-				<img src="gallery/392ca83b3ff28121175d36650fe0284a.jpg?ts=1789585349" alt="Click With Confidence students in front of a Lottery/Sweepstake Scams presentation slide" width="1280" height="689" />
+				<img src="gallery/web/home-team.webp" srcset="gallery/web/home-team-640.webp 640w, gallery/web/home-team.webp 1280w" sizes="(max-width: 860px) 92vw, 590px" fetchpriority="high" alt="Click With Confidence students in front of a Lottery/Sweepstake Scams presentation slide" width="1280" height="689" />
 			</div>
 		</figure>
 		<p class="hero__text reveal" data-delay="1">Click with Confidence empowers senior citizens to recognize, avoid, and report scams while fostering meaningful intergenerational connections. By equipping middle and high school students to serve as digital mentors, we build safer online experiences and stronger communities where knowledge and care flow both ways.</p>
+		<div class="hero__actions reveal" data-delay="2">
+			<a class="btn btn--light btn--lg" href="{{base_url}}#contact"><span>Invite us to your community</span></a>
+			<a class="btn btn--outline btn--lg" href="{{base_url}}#scam-stopper"><span>Play today&rsquo;s game</span></a>
+		</div>
 	</div>
 </section>
 
@@ -61,12 +65,36 @@ cwc_page_start(array(
 	</div>
 </section>
 
+<section class="section report" id="report-a-scam" aria-labelledby="report-title">
+	<div class="container">
+		<h2 class="h2 h2--center reveal" id="report-title">Think you have been scammed?</h2>
+		<p class="report__lede reveal">It can happen to anyone, and it is not your fault. Stop contact, call your bank or card company at the number on your card or statement, then report it. If you are in danger, call 911.</p>
+		<ul class="report__grid" role="list">
+			<li class="report-card reveal">
+				<h3 class="h3">Talk to someone</h3>
+				<p>The National Elder Fraud Hotline is free for people age 60 and older. Case managers help you report what happened. Monday to Friday, 10 a.m. to 6 p.m. Eastern.</p>
+				<a class="btn btn--primary" href="tel:+18333728311"><span>Call 833-372-8311</span></a>
+			</li>
+			<li class="report-card reveal" data-delay="1">
+				<h3 class="h3">Report any scam</h3>
+				<p>Tell the Federal Trade Commission about a scam call, text, email or purchase, even if you did not lose money.</p>
+				<a class="btn btn--primary" href="https://reportfraud.ftc.gov/"><span>Go to ReportFraud.ftc.gov</span></a>
+			</li>
+			<li class="report-card reveal" data-delay="2">
+				<h3 class="h3">Report online crime</h3>
+				<p>If it happened online or you sent money, file a complaint with the FBI&rsquo;s Internet Crime Complaint Center as soon as you can.</p>
+				<a class="btn btn--primary" href="https://www.ic3.gov/"><span>Go to ic3.gov</span></a>
+			</li>
+		</ul>
+	</div>
+</section>
+
 <section class="section section--tint press">
 	<div class="container">
 		<p class="label press__label">As seen on</p>
 		<ul class="press__logos" role="list">
 			<li class="press__item reveal">
-				<img src="gallery_gen/1fafebf706c0248f29fde4fda1eb63f8_1772x1022_fit.png?ts=1789585350" alt="BBB Spark Jr Awards 2026 Winner" width="1772" height="1022" loading="lazy" />
+				<img src="gallery/web/spark-jr.webp" alt="BBB Spark Jr Awards 2026 Winner" width="640" height="369" loading="lazy" />
 			</li>
 			<li class="press__item press__item--ncidea reveal" data-delay="1"><img src="gallery/partners/ncidea.svg" alt="NC IDEA" width="393" height="170" loading="lazy" /></li>
 				<li class="press__item press__item--wral reveal" data-delay="2">
@@ -79,6 +107,7 @@ cwc_page_start(array(
 <section class="section partners" aria-label="Organizations we have collaborated with">
 	<div class="container">
 		<p class="label partners__label">Collaborated with</p>
+		<button type="button" class="marquee-pause" data-marquee-pause aria-pressed="false">Pause logos</button>
 	</div>
 	<div class="marquee">
 		<ul class="marquee__track" role="list">

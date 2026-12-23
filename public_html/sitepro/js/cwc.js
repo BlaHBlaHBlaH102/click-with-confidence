@@ -113,6 +113,36 @@
 	syncTheme();
 
 	/* ------------------------------------------------------------------ */
+	/* Links to a place on this page                                       */
+	/* ------------------------------------------------------------------ */
+
+	// Pages have a <base href>, so "#contact" can resolve to another address and reload the page
+	// (always on the 404 page, or when the address has a ?query). Move there directly instead.
+	document.addEventListener('click', function (e) {
+		var link = e.target.closest('a[href*="#"]');
+		if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || link.origin !== location.origin) { return; }
+		var skip = link.classList.contains('skip-link');
+		if (!skip && link.pathname !== location.pathname) { return; }
+		var target = document.getElementById(link.hash.slice(1));
+		if (!target) { return; }
+		e.preventDefault();
+		closeNav();
+		target.scrollIntoView({ block: 'start', behavior: reduceMotion || skip || !isInteractive() ? 'auto' : 'smooth' });
+		if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); }
+		target.focus({ preventScroll: true });
+		if (!skip && history.pushState) { history.pushState(null, '', location.pathname + location.search + link.hash); }
+	});
+
+	var marqueeBtn = $('[data-marquee-pause]');
+	if (marqueeBtn) {
+		marqueeBtn.addEventListener('click', function () {
+			var paused = marqueeBtn.getAttribute('aria-pressed') !== 'true';
+			marqueeBtn.setAttribute('aria-pressed', String(paused));
+			$('.marquee').classList.toggle('is-paused', paused);
+		});
+	}
+
+	/* ------------------------------------------------------------------ */
 	/* Header: menu, scrolled state, progress                              */
 	/* ------------------------------------------------------------------ */
 
@@ -128,7 +158,7 @@
 
 	// While the full-screen menu is open, the page behind it can't be reached with Tab.
 	function setBackgroundInert(on) {
-		$$('.announce, .site-main, .site-footer, .cookie-notice').forEach(function (el) {
+		$$('.tee-banner, .topbar, .site-main, .site-footer, .cookie-notice').forEach(function (el) {
 			if (on) { el.setAttribute('inert', ''); } else { el.removeAttribute('inert'); }
 		});
 	}

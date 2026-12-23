@@ -44,7 +44,7 @@ The palette is `#5CA3FF`, `#1F80FF` and `#004AAD`, with near-black `#0A1A33` and
 
 1. **Back up the live site first.** In File Manager, select everything in `public_html`, then choose **Compress** and download the zip.
 2. Upload the **contents** of this repo's `public_html/` folder into the server's `public_html/`, and let it overwrite existing files.
-   - Hidden files such as `.htaccess` are not changed. Turn on *Settings → Show Hidden Files* if you want to check them.
+   - Include the hidden file `public_html/.htaccess` (turn on *Settings → Show Hidden Files*). It now also compresses text files and caches videos and the PDF. `sitepro/.htaccess` is unchanged.
 3. Open the site, then try `/impact`, `/App`, `/privacy-policy` and an address that doesn't exist, which should show the 404 page.
 
 To roll back, restore the backup zip.
@@ -53,7 +53,7 @@ To roll back, restore the backup zip.
 
 ### What the upload changes
 
-Everything else in `public_html/` is byte-for-byte identical to the original, including all of `gallery/`, `gallery_gen/`, the original CSS and JS bundles, `.htaccess` and `web.config`.
+Everything else in `public_html/` is byte-for-byte identical to the original, including the original files in `gallery/` and `gallery_gen/`, the original CSS and JS bundles, `sitepro/.htaccess` and `web.config`.
 
 | Status | Files |
 |---|---|
@@ -105,7 +105,7 @@ php -S 127.0.0.1:8080 -t public_html tools/dev-router.php
 python3 tools/verify_content.py "/path/to/oldwebsite/public_html"
 ```
 
-All 10 pages currently pass.
+The check compares against the original wording, so it reports the later, deliberate edits: corrected typos in Founder's Story, the sourced statistic on What We Do, and the smaller WebP photos.
 
 ---
 
@@ -113,7 +113,7 @@ All 10 pages currently pass.
 
 These are the only places where the new site differs from a literal copy of the old pages. Each is easy to reverse.
 
-1. **Menu.** It shows Home, Impact, What We Do, Leadership, Founder's Story, Docs & Presentations, Video Content, Chrome Extension and Flyers & Media Kit. *App* is not in the menu, but still works at `/App`, like `/privacy-policy`. The footer repeats the menu. With nine items the inline menu needs about 1360 px, so the drop-down menu now starts below that width.
+1. **Menu.** It shows Home, Impact, What We Do, Leadership, Founder's Story, Docs & Presentations, Video Content, Chrome Extension and Flyers & Media Kit. *App* is not in the menu, but still works at `/App`, like `/privacy-policy`. The footer repeats the menu. With nine items the inline menu needs about 1360 px, so the drop-down menu now starts below that width, and the header runs wider than the page text.
 2. **Duplicate home-page blocks left over from the builder.** The old home page had three extra "Who We Are" headings with no text, plus a second copy of the "Our Vision" heading and paragraph. On desktop these sat off-screen. On phones they appeared as repeated headings. Each piece of home-page text now appears once.
 3. **A broken slideshow on Docs & Presentations.** One embed's code was cut off on the old page, so visitors saw a stray `src="https://docs.google.com/…"` line instead of a slideshow. When repaired, it shows an "IRS scams" deck that looks the same as the deck right after it. It is kept in the page file, commented out, and is not shown. To show it, move the line out of the comment.
 4. **"Video Content & Library" button.** On the old site this button has **no link**, and that is still true. Send the URL it should open.
@@ -132,6 +132,17 @@ These are the only places where the new site differs from a literal copy of the 
 - **/Flyer-Brochure** (menu: Flyers & Media Kit) shows the Canva media kit, flyer and brochure embeds.
 - **Docs & Presentations** has a flip-book reader for the Fraud & Scam Patterns Insights Report (`gallery/CWC Fraud  Scam Patterns Insights Report 2026.pdf`): page-turn animation, thumbnails, a page slider, a page box and a download link. It uses PDF.js (Apache-2.0) and StPageFlip (MIT), self-hosted in `js/vendor/`; the reader code is `js/pdf-viewer.js`. To publish a new report, replace the PDF (same filename, or change `$cwcReportFile` in the page file).
 - **Favicon:** `gallery/favicon.svg` (the shield, transparent background).
+
+## Images, search and sharing
+
+- Pages show smaller WebP copies of the photos from `gallery/web/` (the home photo went from 1.1 MB to 64 KB). The originals stay in place. For a new photo, save a WebP about 640-1280 px wide there and point the page file at it.
+- `gallery/web/share.jpg` (1200x630) is the picture shown when a page is shared. Each page's title and description are at the top of its page file.
+- Canonical links, share cards and the sitemap always use `https://clickwithconfidence.org` on the live domain (`$cwcCanonicalUrl` in `sitepro/index.php`). `robots.txt` points to the sitemap.
+- Page files opened directly (`/sitepro/a19....php`) answer 404; they only work through the router.
+
+## "Think you have been scammed?" (home page, `#report-a-scam`)
+
+Links to the National Elder Fraud Hotline (833-372-8311), ReportFraud.ftc.gov and ic3.gov. Check the number and hours once a year at ovc.ojp.gov.
 
 ## Dark mode
 

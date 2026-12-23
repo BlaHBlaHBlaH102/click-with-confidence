@@ -69,7 +69,8 @@
 				form.hidden = true;
 				done.hidden = false;
 				done.focus();
-				done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+				var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				done.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
 			} else {
 				say((data && data.errors && data.errors[0]) || 'Sorry, something went wrong. Please email info@clickwithconfidence.org.', true);
 			}

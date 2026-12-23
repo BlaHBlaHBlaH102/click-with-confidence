@@ -2,8 +2,8 @@
 // App — route: /App (reachable directly; intentionally not in the main menu)
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'App',
-	'description' => 'App',
+	'title'       => 'Our App | Click With Confidence',
+	'description' => 'The Click With Confidence mobile app, launching soon, will help seniors check whether a call, text, or email is suspicious.',
 	'route'       => 'App',
 	'active'      => '',
 	'bodyClass'   => 'page-app',

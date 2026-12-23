@@ -2,8 +2,8 @@
 // Docs & Presentations — route: /presentations
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - Presentations',
-	'description' => 'Click With Confidence - Presentations',
+	'title'       => 'Docs & Presentations | Click With Confidence',
+	'description' => 'Read the Fraud & Scam Patterns Insights Report 2026 and view the free scam-prevention slideshows Click With Confidence presents to seniors.',
 	'route'       => 'presentations',
 	'active'      => 'presentations',
 	'bodyClass'   => 'page-presentations',
@@ -20,7 +20,7 @@ $cwcPublishedDecks = array(
 );
 
 $cwcSlideDecks = array(
-	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="//docs.google.com/presentation/d/1-KkrFG-WmNM0B0WBdPs7_n1MqmdZr1-bpuumkp8iNNM/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
+	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="https://docs.google.com/presentation/d/1-KkrFG-WmNM0B0WBdPs7_n1MqmdZr1-bpuumkp8iNNM/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
 	/*
 	 * Not shown: on the old page this embed's code was cut off, so visitors saw its address as stray
 	 * text rather than a slideshow. When repaired it shows an "IRS scams" deck that looks like the one
@@ -28,11 +28,11 @@ $cwcSlideDecks = array(
 	 *
 	 * '<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="https://docs.google.com/presentation/d/e/2PACX-1vRC9U_YIN2x9XXwiVir9Vu911zokkne9RhmuOG5geOVLdztkQodHu4mVSQPTCLrIztTThF1-G5LleRG/pubembed?start=false&amp;loop=false&amp;delayms=3000" frameborder="0" width="1440" height="839" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" loading="lazy" title="Presentation"></iframe></div>',
 	 */
-	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="//docs.google.com/presentation/d/10Dgx1RiJUvaI75dDoiSI8ugvNbkhRwQPJvNhLkWNnt0/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
-	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="//docs.google.com/presentation/d/1hXXBMyc7Wc8Y4WDPfRl1rQ7L10aossCxRAVrNCDfbgQ/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
-	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="//docs.google.com/presentation/d/1k5DHqS8RA0p3yOrLo-7nllk8brWhf3k4YusPQCfU_84/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
-	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="//docs.google.com/presentation/d/1tz878i9JgPf6_qcm71qH9VbgxRGHxDlQDISoHAQr1cw/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
-	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="//docs.google.com/presentation/d/1_ke0DOFQhnux9FUO5yN0hK6uhUwm5BV5OcWfLCtSPO8/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
+	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="https://docs.google.com/presentation/d/10Dgx1RiJUvaI75dDoiSI8ugvNbkhRwQPJvNhLkWNnt0/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
+	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="https://docs.google.com/presentation/d/1hXXBMyc7Wc8Y4WDPfRl1rQ7L10aossCxRAVrNCDfbgQ/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
+	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="https://docs.google.com/presentation/d/1k5DHqS8RA0p3yOrLo-7nllk8brWhf3k4YusPQCfU_84/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
+	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="https://docs.google.com/presentation/d/1tz878i9JgPf6_qcm71qH9VbgxRGHxDlQDISoHAQr1cw/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
+	'<div style="width: 100%; height: 100%; overflow-y: auto;"><iframe src="https://docs.google.com/presentation/d/1_ke0DOFQhnux9FUO5yN0hK6uhUwm5BV5OcWfLCtSPO8/embed" style="width: 100%; height: 100%; display: block; border-radius: 2px; border: 1px solid #E0E0E0;" loading="lazy" title="Presentation"></iframe></div>',
 );
 
 // The CWC Fraud & Scam Patterns Insights Report, read in the page-flip viewer (js/pdf-viewer.js).
@@ -97,17 +97,18 @@ $cwcReportSize = is_file(dirname(__FILE__) . '/' . $cwcReportFile) ? round(files
 
 <section class="section decks">
 	<div class="container">
+		<h2 class="reader-section__title reveal">Presentations</h2>
 		<div class="deck-grid">
-			<?php foreach ($cwcPublishedDecks as $i => $embed): ?>
-			<div class="embed embed--slides reveal" data-delay="<?php echo $i % 2; ?>"><?php echo $embed; ?></div>
+			<?php $cwcDeckNo = 0; foreach ($cwcPublishedDecks as $i => $embed): $cwcDeckNo++; ?>
+			<div class="embed embed--slides reveal" data-delay="<?php echo $i % 2; ?>"><?php echo str_replace('title="Presentation"', 'title="Presentation ' . $cwcDeckNo . '"', $embed); ?></div>
 			<?php endforeach; ?>
 		</div>
 
 		<hr class="divider" />
 
 		<div class="deck-grid">
-			<?php foreach ($cwcSlideDecks as $i => $embed): ?>
-			<div class="embed embed--slides reveal" data-delay="<?php echo $i % 2; ?>"><?php echo $embed; ?></div>
+			<?php foreach ($cwcSlideDecks as $i => $embed): $cwcDeckNo++; ?>
+			<div class="embed embed--slides reveal" data-delay="<?php echo $i % 2; ?>"><?php echo str_replace('title="Presentation"', 'title="Presentation ' . $cwcDeckNo . '"', $embed); ?></div>
 			<?php endforeach; ?>
 		</div>
 	</div>

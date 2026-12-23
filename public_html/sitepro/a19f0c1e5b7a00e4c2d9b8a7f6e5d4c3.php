@@ -2,7 +2,7 @@
 // Chrome Extension — route: /Extension
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - Chrome Extension',
+	'title'       => 'Free Chrome Extension | Click With Confidence',
 	'description' => 'The free Click With Confidence Chrome extension checks emails in Gmail and Outlook and warns you in plain language when one looks like a scam.',
 	'route'       => 'Extension',
 	'active'      => 'extension',
@@ -66,7 +66,7 @@ $cwcExtShots = array(
 			<?php foreach ($cwcExtShots as $i => $s): ?>
 			<li class="ext-gallery__item reveal" data-delay="<?php echo $i % 3; ?>">
 				<a class="masonry__link ext-gallery__link" href="<?php echo $s[0]; ?>" data-full-w="<?php echo $s[1]; ?>" data-full-h="<?php echo $s[2]; ?>">
-					<img src="<?php echo $s[0]; ?>" alt="Click With Confidence extension: <?php echo cwc_e($s[3]); ?>" width="<?php echo $s[1]; ?>" height="<?php echo $s[2]; ?>" loading="lazy" />
+					<img src="<?php echo str_replace(array('gallery/extension/', '.png'), array('gallery/web/', '.webp'), $s[0]); ?>" alt="Click With Confidence extension: <?php echo cwc_e($s[3]); ?>" width="<?php echo $s[1]; ?>" height="<?php echo $s[2]; ?>" loading="lazy" />
 				</a>
 				<p class="ext-gallery__caption"><?php echo cwc_e($s[3]); ?></p>
 			</li>

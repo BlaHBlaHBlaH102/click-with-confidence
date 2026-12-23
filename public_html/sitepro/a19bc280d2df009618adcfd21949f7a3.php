@@ -2,7 +2,7 @@
 // Flyers & Media Kit — route: /Flyer-Brochure
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - Flyers, Brochure & Media Kit',
+	'title'       => 'Flyers, Brochure & Media Kit | Click With Confidence',
 	'description' => 'The Click With Confidence media kit, flyer and senior scam prevention brochure.',
 	'route'       => 'Flyer-Brochure',
 	'active'      => 'flyers',

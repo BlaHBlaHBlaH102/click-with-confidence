@@ -51,6 +51,7 @@ function cwc_rate_ok() {
 }
 
 $errors = array();
+$cwcErrorStatus = 400;
 $sent = false;
 
 $in = array(
@@ -79,6 +80,7 @@ if (!$errors) {
 	if ($looksLikeBot) {
 		$sent = true; // look successful to a bot, send nothing
 	} elseif (!cwc_rate_ok()) {
+		$cwcErrorStatus = 429;
 		$errors[] = 'We have received several requests from this connection already. Please email info@clickwithconfidence.org instead.';
 	} else {
 		$lines = array(
@@ -114,6 +116,7 @@ if (!$errors) {
 		);
 		$sent = @mail(implode(', ', $cwcMailTo), $subject, implode("\r\n", $lines), implode("\r\n", $headers), '-f' . $cwcMailFrom);
 		if (!$sent) {
+			$cwcErrorStatus = 502;
 			$errors[] = 'Sorry, we could not send your request just now. Please email info@clickwithconfidence.org and we will get back to you.';
 		}
 	}
@@ -123,15 +126,17 @@ if ($cwcWantsJson) {
 	while (ob_get_level() > 0) { ob_end_clean(); }
 	header('Content-Type: application/json; charset=utf-8');
 	header('Cache-Control: no-store');
-	if ($errors) { http_response_code(400); }
+	if ($errors) { http_response_code($cwcErrorStatus); }
 	echo json_encode(array('ok' => !$errors && $sent, 'errors' => $errors));
 	exit;
 }
 
 // No JavaScript: show the result as a normal page.
+if ($errors) { http_response_code($cwcErrorStatus); }
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - Contact Us',
+	'title'       => 'Contact Us | Click With Confidence',
 	'description' => 'Contact Click With Confidence to bring us to your senior center or organization.',
+	'noindex'     => true,
 	'route'       => 'Contact',
 	'active'      => '',
 	'bodyClass'   => 'page-contact',

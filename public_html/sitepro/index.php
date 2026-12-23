@@ -59,6 +59,10 @@ if (!preg_match('/^[A-Za-z0-9.\-]+(:\d+)?$/', $cwcHost)) {
 }
 $cwcBaseUrl = ($cwcHttps ? 'https://' : 'http://') . $cwcHost . $cwcBasePath;
 
+// The one public address used in canonical links, share cards and the sitemap, so search engines don't
+// treat http://, https:// and www. as separate copies. Other hosts (staging, local) use their own address.
+$cwcCanonicalUrl = preg_match('/^(www\.)?clickwithconfidence\.org$/i', $cwcHost) ? 'https://clickwithconfidence.org' . $cwcBasePath : $cwcBaseUrl;
+
 $cwcViaIis = isset($_SERVER['SCRIPT_NAME']) && substr(str_replace('\\', '/', $_SERVER['SCRIPT_NAME']), -18) === '/sitepro/index.php';
 if ($cwcViaIis && isset($_GET['route'])) {
 	// IIS (web.config) rewrites to sitepro/?route=<path>
@@ -81,7 +85,7 @@ if ($cwcRoute === 'index.php' || $cwcRoute === 'index.html') {
 
 if ($cwcRoute === 'sitemap.xml') {
 	header('Content-Type: application/xml; charset=utf-8');
-	echo str_replace('{{base_url}}', htmlspecialchars($cwcBaseUrl, ENT_XML1), file_get_contents(__DIR__ . '/sitemap_template'));
+	echo str_replace('{{base_url}}', htmlspecialchars($cwcCanonicalUrl, ENT_XML1), file_get_contents(__DIR__ . '/sitemap_template'));
 	exit;
 }
 
@@ -121,7 +125,7 @@ include __DIR__ . '/' . $cwcPageFile;
 $cwcHtml = ob_get_clean();
 
 echo str_replace(
-	array('{{base_url}}', '{{curr_url}}', '{{hr_out}}'),
-	array(htmlspecialchars($cwcBaseUrl, ENT_QUOTES, 'UTF-8'), htmlspecialchars($cwcCurrUrl, ENT_QUOTES, 'UTF-8'), ''),
+	array('{{canonical_url}}', '{{base_url}}', '{{curr_url}}', '{{hr_out}}'),
+	array(htmlspecialchars($cwcCanonicalUrl, ENT_QUOTES, 'UTF-8'), htmlspecialchars($cwcBaseUrl, ENT_QUOTES, 'UTF-8'), htmlspecialchars($cwcCurrUrl, ENT_QUOTES, 'UTF-8'), ''),
 	$cwcHtml
 );

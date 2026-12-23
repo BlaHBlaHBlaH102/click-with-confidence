@@ -14,6 +14,15 @@ if (defined('CWC_LAYOUT_LOADED')) {
 }
 define('CWC_LAYOUT_LOADED', true);
 
+// Page files only work through index.php, which fills in the {{base_url}} placeholders. Opened directly
+// (/sitepro/a19….php), they would show broken links and could be indexed as duplicate pages.
+if (!isset($GLOBALS['cwcBaseUrl'])) {
+	http_response_code(404);
+	header('Content-Type: text/plain; charset=utf-8');
+	echo 'Not found';
+	exit;
+}
+
 /** Main menu: labels and addresses exactly as on the original site. */
 function cwc_menu() {
 	return array(
@@ -83,7 +92,8 @@ function cwc_menu_links($active, $class) {
 /**
  * Opens the document: <head>, announcement bar, header and <main>.
  *
- * $page keys: title, description, route, active (menu key or ''), bodyClass.
+ * $page keys: title, description, route, active (menu key or ''), bodyClass,
+ * noindex (true keeps the page out of search engines, e.g. the 404 page).
  * A title/description set by the hosting router ($seoTitle, $seoDescription)
  * still wins, as it did on the original site.
  */
@@ -94,6 +104,7 @@ function cwc_page_start($page) {
 	$keywords = (isset($g['seoKeywords']) && $g['seoKeywords'] !== '') ? $g['seoKeywords'] : 'Click With Confidence';
 	$route = isset($page['route']) ? $page['route'] : '';
 	$active = isset($page['active']) ? $page['active'] : '';
+	$noindex = !empty($page['noindex']);
 	$bodyClass = isset($page['bodyClass']) ? $page['bodyClass'] : '';
 ?><!DOCTYPE html>
 <html lang="en" data-mode="industry" data-text="1" data-theme="light">
@@ -102,7 +113,11 @@ function cwc_page_start($page) {
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title><?php echo cwc_e($title); ?></title>
 	<base href="{{base_url}}" />
-	<link rel="canonical" href="{{base_url}}<?php echo cwc_e($route); ?>" />
+<?php if ($noindex): ?>
+	<meta name="robots" content="noindex" />
+<?php else: ?>
+	<link rel="canonical" href="{{canonical_url}}<?php echo cwc_e($route); ?>" />
+<?php endif; ?>
 	<meta name="description" content="<?php echo cwc_e($description); ?>" />
 	<meta name="keywords" content="<?php echo cwc_e($keywords); ?>" />
 	<meta name="theme-color" content="#004AAD" />
@@ -111,9 +126,19 @@ function cwc_page_start($page) {
 	<!-- Facebook Open Graph -->
 	<meta property="og:title" content="<?php echo cwc_e($title); ?>" />
 	<meta property="og:description" content="<?php echo cwc_e($description); ?>" />
-	<meta property="og:image" content="{{base_url}}gallery/228645c9c76645c66dec4d938d02c4cf.jpg" />
-	<meta property="og:type" content="article" />
-	<meta property="og:url" content="{{curr_url}}" />
+	<meta property="og:site_name" content="Click With Confidence" />
+	<meta property="og:image" content="{{canonical_url}}gallery/web/share.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Click With Confidence students presenting about lottery and sweepstakes scams" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="{{canonical_url}}<?php echo cwc_e($route); ?>" />
+	<meta name="twitter:card" content="summary_large_image" />
+<?php if ($active === 'home'): ?>
+	<script type="application/ld+json">
+	{"@context":"https://schema.org","@type":"NGO","name":"Click With Confidence","url":"{{canonical_url}}","logo":"{{canonical_url}}gallery/favicons/favicon-192x192.png","description":"A student-led organization that helps senior citizens recognize, avoid, and report scams.","email":"info@clickwithconfidence.org","founder":{"@type":"Person","name":"Viraj Shah"},"sameAs":["https://www.instagram.com/clickwithconfidence1"]}
+	</script>
+<?php endif; ?>
 
 	<script>
 	/* Apply the visitor's display mode and text size before the page paints. */
@@ -148,7 +173,7 @@ function cwc_page_start($page) {
 	<link rel="apple-touch-icon" sizes="180x180" href="gallery/favicons/favicon-180x180.png" />
 </head>
 <body class="<?php echo cwc_e($bodyClass); ?>">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="<?php echo cwc_e($route); ?>#main">Skip to main content</a>
 
 <aside class="tee-banner" aria-label="Donation appeal">
 	<a class="tee-banner__link" href="https://givebutter.com/click-with-confidence">
@@ -157,10 +182,10 @@ function cwc_page_start($page) {
 	</a>
 </aside>
 
-<div class="topbar">
+<div class="topbar" role="region" aria-label="Announcement and display settings">
 	<div class="container topbar__inner">
 		<a class="topbar__notice" href="presentations">
-			<span>Check out the Docs &amp; Presentations Page to see CwCs Fraud Insights Report!</span>
+			<span>Check out the Docs &amp; Presentations page to see CwC&rsquo;s Fraud Insights Report!</span>
 			<?php echo cwc_icon('arrow'); ?>
 		</a>
 		<div class="topbar__tools">
@@ -227,12 +252,12 @@ function cwc_page_end($page = array()) {
 
 		<div class="site-footer__social">
 			<p class="site-footer__follow">Follow us on Social Media!</p>
-			<a class="social-icon" href="http://instagram.com/clickwithconfidence1"><img src="gallery_gen/9ffdcd79bc98bfee77bc60074021edb8_fit.png?ts=1789585350" alt="Instagram" width="44" height="44" loading="lazy" /></a>
+			<a class="social-icon" href="https://www.instagram.com/clickwithconfidence1"><img src="gallery_gen/9ffdcd79bc98bfee77bc60074021edb8_fit.png?ts=1789585350" alt="Click With Confidence on Instagram" width="44" height="44" loading="lazy" /></a>
 		</div>
 	</div>
 	<div class="site-footer__base">
 		<div class="container">
-			<p class="site-footer__email"><a href="{{base_url}}#contact">Bring us to your community</a> &middot; <a href="mailto:info@clickwithconfidence.org">info@clickwithconfidence.org</a></p>
+			<p class="site-footer__email"><a href="{{base_url}}#contact">Bring us to your community</a> &middot; <a href="mailto:info@clickwithconfidence.org">info@clickwithconfidence.org</a> &middot; <a href="{{base_url}}#report-a-scam">Report a scam</a> &middot; <a href="privacy-policy">Privacy policy</a></p>
 			<p class="site-footer__hosting"><a href="https://www.kualo.com/free-charity-hosting">Kualo Free Charity Hosting</a></p>
 		</div>
 	</div>

@@ -2,8 +2,8 @@
 // What We Do — route: /what-we-do
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - What We Do',
-	'description' => 'Click With Confidence - What We Do',
+	'title'       => 'What We Do | Click With Confidence',
+	'description' => 'How Click With Confidence educates seniors about online safety, helps prevent scams, and supports people who have been scammed.',
 	'route'       => 'what-we-do',
 	'active'      => 'what-we-do',
 	'bodyClass'   => 'page-what-we-do',
@@ -19,7 +19,7 @@ cwc_page_start(array(
 
 <section class="section">
 	<div class="container container--text">
-		<p class="lede reveal">Click with Confidence was founded in 2025 by Viraj Shah. He has been running Click with Confidence in some form since 2022. He was inspired to start the initiative by his grandfather, who unfortunately got scammed, leading his once-successful accounting business to bankruptcy in the span of a few days. Shocked by this event and illuminated by the fact that <strong class="mark">seniors lose 119.5 Billion Dollars</strong> to scams every single year, he decided to create Click with Confidence.</p>
+		<p class="lede reveal">Click with Confidence was founded in 2025 by Viraj Shah. He has been running Click with Confidence in some form since 2022. He was inspired to start the initiative by his grandfather, who unfortunately got scammed, leading his once-successful accounting business to bankruptcy in the span of a few days. Shocked by this event and by the scale of the problem, he decided to create Click with Confidence. The Federal Trade Commission estimates that <strong class="mark">older adults may have lost as much as $119.5 billion</strong> to fraud in 2025 (<a href="https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults">FTC report</a>).</p>
 	</div>
 </section>
 
@@ -29,7 +29,7 @@ cwc_page_start(array(
 		<div class="goals__grid">
 			<article class="card goal-card reveal">
 				<figure class="card__media">
-					<img src="gallery_gen/73046c04d8e0b0d93e835fc70fb3a967_846x922_fit.jpg?ts=1789585350" alt="A student helping a senior at a senior living community" width="846" height="922" loading="lazy" />
+					<img src="gallery/web/goal-educate.webp" alt="A student helping a senior at a senior living community" width="846" height="922" loading="lazy" />
 				</figure>
 				<div class="card__body">
 					<h3 class="h3">Educate</h3>
@@ -38,7 +38,7 @@ cwc_page_start(array(
 			</article>
 			<article class="card goal-card reveal" data-delay="1">
 				<figure class="card__media">
-					<img src="gallery_gen/597e2751a9d9532f6793919cb8a19095_846x924_fit.jpg?ts=1789585350" alt="A presentation titled How to Shop Safely Online in front of an audience of seniors" width="846" height="924" loading="lazy" />
+					<img src="gallery/web/goal-prevention.webp" alt="A presentation titled How to Shop Safely Online in front of an audience of seniors" width="846" height="924" loading="lazy" />
 				</figure>
 				<div class="card__body">
 					<h3 class="h3">Prevention</h3>
@@ -47,7 +47,7 @@ cwc_page_start(array(
 			</article>
 			<article class="card goal-card reveal" data-delay="2">
 				<figure class="card__media">
-					<img src="gallery_gen/5977dc3c1b06783b1aba26096a519dd1_846x924_fit.jpg?ts=1789585350" alt="A student speaking with a group of seniors" width="846" height="924" loading="lazy" />
+					<img src="gallery/web/goal-support.webp" alt="A student speaking with a group of seniors" width="846" height="924" loading="lazy" />
 				</figure>
 				<div class="card__body">
 					<h3 class="h3">Support</h3>

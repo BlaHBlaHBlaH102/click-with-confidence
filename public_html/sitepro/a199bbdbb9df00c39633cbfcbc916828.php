@@ -2,8 +2,8 @@
 // Privacy Policy — route: /privacy-policy (reachable directly; intentionally not in the main menu)
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence',
-	'description' => 'Privacy Policy',
+	'title'       => 'Privacy Policy | Click With Confidence',
+	'description' => 'Privacy policy for the Click With Confidence browser extension.',
 	'route'       => 'privacy-policy',
 	'active'      => '',
 	'bodyClass'   => 'page-privacy',

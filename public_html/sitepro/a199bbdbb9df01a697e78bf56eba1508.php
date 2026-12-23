@@ -2,8 +2,8 @@
 // Impact — route: /impact
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Click With Confidence - Impact',
-	'description' => 'Click With Confidence - Impact',
+	'title'       => 'Our Impact | Click With Confidence',
+	'description' => 'More than 2,500 seniors reached and 50 presentations given by Click With Confidence, a student-led organization that helps seniors avoid scams.',
 	'route'       => 'impact',
 	'active'      => 'impact',
 	'bodyClass'   => 'page-impact',

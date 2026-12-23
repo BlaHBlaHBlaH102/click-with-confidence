@@ -2,8 +2,8 @@
 // Founder's Story — route: /Founders-Story
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Founder\'s Story',
-	'description' => 'Founder\'s Story',
+	'title'       => 'Founder\'s Story | Click With Confidence',
+	'description' => 'Viraj Shah on the scam that cost his grandfather a business, and why he started Click With Confidence.',
 	'route'       => 'Founders-Story',
 	'active'      => 'founders',
 	'bodyClass'   => 'page-founders',
@@ -23,7 +23,7 @@ cwc_page_start(array(
 			<div class="story__spine" aria-hidden="true"><span></span></div>
 
 			<div class="story__beat reveal">
-				<p>I was inspired to start Click With Confidence when something horrible happened to my grandfather. I remember how excited he was, showing off his new business, NAM Accounting. As soon has he founded NAM Accounting, the business took off - he was overjoyed by his newfound success. He took great pride in his work, and ensured everthing was being done honestly and diligently. <em class="story__turn">Then came the time where a dishonest man decided to ruin a honest man's life. </em></p>
+				<p>I was inspired to start Click With Confidence when something horrible happened to my grandfather. I remember how excited he was, showing off his new business, NAM Accounting. As soon as he founded NAM Accounting, the business took off - he was overjoyed by his newfound success. He took great pride in his work, and ensured everything was being done honestly and diligently. <em class="story__turn">Then came the time where a dishonest man decided to ruin an honest man's life. </em></p>
 			</div>
 
 			<div class="story__beat reveal">
@@ -39,7 +39,7 @@ cwc_page_start(array(
 			</div>
 
 			<div class="story__beat reveal">
-				<p>Now, other students like me, who are passionate about Click With Confidence's cause, are able to make a real difference in their communities. I've seen first hand how much of an impact Click With Confidence makes - and now, we're taking it to the next level. With social media posts, more senior centers, printed kits, and even and app, seniors all around the world can access our resources, and learn to avoid scams. </p>
+				<p>Now, other students like me, who are passionate about Click With Confidence's cause, are able to make a real difference in their communities. I've seen firsthand how much of an impact Click With Confidence makes - and now, we're taking it to the next level. With social media posts, more senior centers, printed kits, and even an app, seniors all around the world can access our resources, and learn to avoid scams. </p>
 			</div>
 
 			<div class="story__beat story__beat--rally reveal">

@@ -2,8 +2,9 @@
 // Custom Maintenance page — kept from the original site; not linked to any address.
 require_once dirname(__FILE__) . '/cwc.inc.php';
 cwc_page_start(array(
-	'title'       => 'Custom Maintenance page',
-	'description' => 'Custom Maintenance page',
+	'title'       => 'Back soon | Click With Confidence',
+	'description' => 'The Click With Confidence website is being updated.',
+	'noindex'     => true,
 	'route'       => '',
 	'active'      => '',
 	'bodyClass'   => 'page-maintenance',
