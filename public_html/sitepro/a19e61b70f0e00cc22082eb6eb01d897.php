@@ -201,6 +201,7 @@ cwc_page_start(array(
 
 				<p class="contact-form__status" role="status" aria-live="polite" data-contact-status></p>
 				<button class="btn btn--primary btn--lg" type="submit"><span>Send request</span></button>
+				<p class="contact-form__privacy">We use these details only to answer you and plan a visit. See our <a href="privacy-policy#contact-form">privacy policy</a>.</p>
 			</form>
 			<div class="contact-done" data-contact-done hidden tabindex="-1">
 				<h3 class="contact-done__title">Thank you!</h3>

@@ -38,6 +38,8 @@ KNOWN_LINK_EXCEPTIONS = {
 # This embed's markup was cut off on the old page (visitors saw stray text, not a slideshow).
 # Its code is kept, commented out, in the Docs & Presentations page file.
 KNOWN_EMBED_EXCEPTIONS = {
+    # Removed on purpose: the organization tracker sheet listed contact details.
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vShiAu4qHRqwfyqfScfmUcn_KOQOG0EfajoZiFxEo1j1xGfh_8l5iISgGzNZFfCRcU0MgVhWR8SQr3p/pubhtml?widget=true&headers=false',
     'https://docs.google.com/presentation/d/e/2PACX-1vRC9U_YIN2x9XXwiVir9Vu911zokkne9RhmuOG5geOVLdztkQodHu4mVSQPTCLrIztTThF1-G5LleRG/pubembed?start=false&loop=false&delayms=3000',
 }
 # The old Leadership slideshow had a strip of small thumbnail copies; the new page shows the

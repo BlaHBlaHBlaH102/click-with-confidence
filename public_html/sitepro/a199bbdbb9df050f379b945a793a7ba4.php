@@ -22,7 +22,7 @@ cwc_page_start(array(
 $videos = array(
 	array('file' => 'clip1', 'title' => 'Video 1: How to spot the grandparent scam'),
 	array('file' => 'clip2', 'title' => 'Video 2: Three tips to avoid scams'),
-	array('file' => 'clip3', 'title' => 'Video 3'),
+	array('file' => 'clip3', 'title' => 'Video 3: How to spot online shopping scams'),
 );
 $total = count($videos);
 ?>

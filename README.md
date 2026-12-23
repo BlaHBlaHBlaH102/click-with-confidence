@@ -120,7 +120,7 @@ These are the only places where the new site differs from a literal copy of the 
 5. **Two Instagram accounts.** The footer icon links to `instagram.com/clickwithconfidence1`. On the old site, an outer link around the same icon pointed to `instagram.com/clickwithconfidenceorg`, but the icon's own link always took the click. Only the reachable link is kept. Confirm which account is current.
 6. **Leadership.** The old slideshow, which showed one person at a time, is now a grid with all six members visible, using the same photos, names and roles. The small thumbnail copies stay in `gallery_gen/` but are no longer used.
 7. **Small additions.** The announcement bar now links to Docs & Presentations, since its text points there. Pages without an on-page title got their existing page name as a heading (for example, "Leadership"). Photos got descriptive alt text for screen readers. The supplied vector logo is used for sharper rendering.
-8. **Impact spreadsheet.** The embedded "CWC Organization Tracker" Google Sheet has contact name, phone and email columns. It was already public on the old site. Check that it doesn't expose personal details CwC didn't intend to publish.
+8. **Impact spreadsheet.** The embedded "CWC Organization Tracker" Google Sheet was removed from the Impact page because it has contact name, phone and email columns. Removing it from the page does not unpublish it: in the sheet, use *File → Share → Publish to web → Stop publishing*.
 9. **Cookie notice.** The text and the Reject and Got it buttons are kept as they were. The site currently loads no analytics (the Site.pro `ga_code` file is empty).
 10. **Not included:** the server-managed empty folders `.well-known/` and `cgi-bin/`. Uploading does not delete them. The rest of the cPanel backup (mail, SSL keys, logs) is not part of the website and is not in this repo.
 
@@ -150,7 +150,7 @@ A sun/moon button (in the blue bar at the top, and next to the menu button on ph
 
 ## Contact form ("bring us to your organization")
 
-The home page has a form (`#contact`) that posts to `/Contact` (`sitepro/a19f1c0e7d3b00a5e4f2c8b6d9a17e30.php`). It emails every request to `viraj.shah.president@clickwithconfidence.org` and `info@clickwithconfidence.org` with PHP `mail()`, From `info@clickwithconfidence.org` and Reply-To the visitor. It has a hidden spam field, a minimum fill time and a limit of 5 requests an hour per connection. To change the recipients, edit `$cwcMailTo` at the top of that file. Check that mail from the site is delivered (and not filtered as spam) after deploying.
+The home page has a form (`#contact`) that posts to `/Contact` (`sitepro/a19f1c0e7d3b00a5e4f2c8b6d9a17e30.php`). It emails every request to `viraj.shah.president@clickwithconfidence.org` and `info@clickwithconfidence.org` with PHP `mail()`, From `info@clickwithconfidence.org` and Reply-To the visitor. It has a hidden spam field, a minimum fill time and a limit of 5 requests an hour per connection. The privacy policy's Section 9 describes what the form collects; update it if the fields or handling change. To change the recipients, edit `$cwcMailTo` at the top of that file. Check that mail from the site is delivered (and not filtered as spam) after deploying.
 
 ## Video Content carousel
 
