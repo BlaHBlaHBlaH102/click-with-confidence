@@ -58,6 +58,4 @@ cwc_page_start(array(
 	</div>
 </section>
 
-<?php cwc_donate_panel('This work runs on donations', 'They pay for the brochures, printed guides and software we make for seniors. Every amount helps.'); ?>
-
 <?php cwc_page_end(array('active' => 'what-we-do'));

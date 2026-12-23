@@ -88,8 +88,7 @@ function cwc_menu_links($active, $class) {
 	$out = '';
 	foreach (cwc_menu() as $item) {
 		$current = ($item['key'] === $active) ? ' aria-current="page"' : '';
-		$itemClass = $class . ($item['key'] === 'donate' ? ' ' . $class . '--donate' : '');
-		$out .= '<li><a class="' . $itemClass . '" href="' . $item['href'] . '"' . $current . '>' . cwc_e($item['label']) . '</a></li>';
+		$out .= '<li><a class="' . $class . '" href="' . $item['href'] . '"' . $current . '>' . cwc_e($item['label']) . '</a></li>';
 	}
 	return $out;
 }
@@ -232,9 +231,6 @@ function cwc_page_start($page) {
 			</button>
 			<?php echo cwc_text_size_control(); ?>
 			<?php echo cwc_theme_toggle('theme-toggle--header'); ?>
-<?php if ($active !== 'donate'): ?>
-			<a class="btn btn--primary btn--sm header-donate" href="donate"><span>Donate</span></a>
-<?php endif; ?>
 			<button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
 				<span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
 			</button>

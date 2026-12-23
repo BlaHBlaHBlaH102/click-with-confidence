@@ -58,6 +58,4 @@ cwc_page_start(array(
 	</div>
 </section>
 
-<?php cwc_donate_panel('2,500 seniors reached. Help us reach the next one.', 'There are far more seniors who have never been shown what a scam looks like. Your donation helps us get to them.'); ?>
-
 <?php cwc_page_end(array('active' => 'impact'));

@@ -211,7 +211,7 @@ cwc_page_start(array(
 	</div>
 </section>
 
-<?php cwc_donate_panel('Help us reach seniors before scammers do', 'One scam email bankrupted our founder&rsquo;s grandfather. Your donation pays for the brochures, printed guides and software that help seniors spot the next one.'); ?>
+<?php cwc_donate_panel('Donate', 'Donations help us create brochures and printed materials, maintain our website and software, and cover our administrative costs.'); ?>
 
 <script defer src="<?php echo cwc_asset('js/scam-stopper-data.js'); ?>"></script>
 <script defer src="<?php echo cwc_asset('js/scam-stopper.js'); ?>"></script>

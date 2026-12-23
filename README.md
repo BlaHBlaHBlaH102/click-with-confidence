@@ -114,7 +114,7 @@ The check compares against the original wording, so it reports the later, delibe
 
 These are the only places where the new site differs from a literal copy of the old pages. Each is easy to reverse.
 
-1. **Menu.** It shows Home, Impact, What We Do, Leadership, Founder's Story, Docs & Presentations, Video Content, Chrome Extension, Flyers & Media Kit and Donate. *App* is not in the menu, but still works at `/App`, like `/privacy-policy`. The footer repeats the menu. *Donate* is a button at the end. With ten items the inline menu needs about 1440 px, so the drop-down menu now starts below that width, and the header runs wider than the page text.
+1. **Menu.** It shows Home, Impact, What We Do, Leadership, Founder's Story, Docs & Presentations, Video Content, Chrome Extension, Flyers & Media Kit and Donate. *App* is not in the menu, but still works at `/App`, like `/privacy-policy`. The footer repeats the menu. With ten items the inline menu needs about 1440 px, so the drop-down menu now starts below that width, and the header runs wider than the page text.
 2. **Duplicate home-page blocks left over from the builder.** The old home page had three extra "Who We Are" headings with no text, plus a second copy of the "Our Vision" heading and paragraph. On desktop these sat off-screen. On phones they appeared as repeated headings. Each piece of home-page text now appears once.
 3. **A broken slideshow on Docs & Presentations.** One embed's code was cut off on the old page, so visitors saw a stray `src="https://docs.google.com/…"` line instead of a slideshow. When repaired, it shows an "IRS scams" deck that looks the same as the deck right after it. It is kept in the page file, commented out, and is not shown. To show it, move the line out of the comment.
 4. **"Video Content & Library" button.** On the old site this button has **no link**, and that is still true. Send the URL it should open.
@@ -147,7 +147,7 @@ Links to the National Elder Fraud Hotline (833-372-8311), ReportFraud.ftc.gov an
 
 ## Donate page (`/donate`)
 
-Every Donate button on the site leads to `/donate`; that page's buttons go to Givebutter. The Givebutter address is `CWC_GIVE_URL` at the top of `sitepro/cwc.inc.php`. The donation panels on Home, Impact, What We Do and Founder's Story come from `cwc_donate_panel()` in the same file. On phones, `js/donate.js` keeps a Donate button at the bottom of the screen while the page's own buttons are out of view.
+Every Donate button on the site leads to `/donate`; that page's buttons go to Givebutter. The Givebutter address is `CWC_GIVE_URL` at the top of `sitepro/cwc.inc.php`. The tone is deliberately low-key: one Donate button on the page and one donation panel on the site, on Home (`cwc_donate_panel()` in the same file).
 
 ## Dark mode
 
